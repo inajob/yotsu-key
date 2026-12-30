@@ -1,0 +1,18 @@
+{
+  "name": "replicad",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "build": "node model.mjs",
+    "verify": "python3 verify_render.py"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "replicad": "^1.2.2",
+    "replicad-opencascadejs": "^1.2.1"
+  },
+  "type": "module"
+}
