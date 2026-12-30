@@ -15,7 +15,8 @@ MX互換スイッチ4個（2×2）を親指で押すフィジェット。押し�
 cd case && npm install && npm run build
 ```
 
-`out/` に bottom / mid / top の STL・STEP が生成される（組立座標系。中層・上蓋はスライサで反転）。
+`out/` に bottom / mid / top の STL・STEP が生成される（組立座標系）。
+`case/stl/` の STL は印刷向き（下面が下、z=0）で、そのままスライサに置ける。変換は `case/make_print_stl.py`。
 
 印刷特性メモ: 内寸・穴は設計より0.4〜1.0mm小さく出るため、嵌合部は片側0.5mm、穴は直径+0.4mmの補正込みの寸法になっている。
 
