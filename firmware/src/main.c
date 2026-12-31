@@ -5,16 +5,41 @@
 // OLED power 12(PD2) via 2SA1015 (Low=ON), buzzer 15(PD5)
 static const int key_pins[4] = {PA1, PA2, PD0, PC3};
 
-static void i2c_delay(void){ __asm volatile("nop;nop;nop;nop"); }
-static void sda(int v){ if(v) GPIOC->BSHR = 1<<1; else GPIOC->BCR = 1<<1; }
-static void scl(int v){ if(v) GPIOC->BSHR = 1<<2; else GPIOC->BCR = 1<<2; }
-static void i2c_start(void){ sda(1); scl(1); i2c_delay(); sda(0); i2c_delay(); scl(0); }
-static void i2c_stop(void){ sda(0); scl(1); i2c_delay(); sda(1); i2c_delay(); }
-static void i2c_byte(unsigned char b){
-  for(int i=0;i<8;i++){ sda((b>>7)&1); b<<=1; i2c_delay(); scl(1); i2c_delay(); scl(0); }
-  sda(1); i2c_delay(); scl(1); i2c_delay(); scl(0); // ACK clock
+// Hardware I2C1: PC1=SDA, PC2=SCL, 1MHz bus
+static void i2c_init(void){
+  RCC->APB1PCENR |= RCC_I2C1EN;
+  RCC->APB2PCENR |= RCC_APB2Periph_GPIOC | RCC_APB2Periph_AFIO;
+  GPIOC->CFGLR &= ~(0xf<<(4*1));
+  GPIOC->CFGLR |= (GPIO_Speed_10MHz | GPIO_CNF_OUT_OD_AF)<<(4*1);
+  GPIOC->CFGLR &= ~(0xf<<(4*2));
+  GPIOC->CFGLR |= (GPIO_Speed_10MHz | GPIO_CNF_OUT_OD_AF)<<(4*2);
+  RCC->APB1PRSTR |= RCC_I2C1EN;
+  RCC->APB1PRSTR &= ~RCC_I2C1EN;
+  I2C1->CTLR2 = (I2C1->CTLR2 & ~I2C_CTLR2_FREQ) | (24 & I2C_CTLR2_FREQ);
+  I2C1->CKCFGR = I2C_CKCFGR_FS | I2C_CKCFGR_DUTY | 2;
+  I2C1->CTLR1 |= I2C_CTLR1_PE | I2C_CTLR1_ACK;
 }
-static void oled_cmd(unsigned char c){ i2c_start(); i2c_byte(0x78); i2c_byte(0x00); i2c_byte(c); i2c_stop(); }
+static int i2c_wait(unsigned int mask){
+  for(int t=0;t<100000;t++){
+    unsigned int st = I2C1->STAR1 | (I2C1->STAR2<<16);
+    if((st & mask) == mask) return 1;
+  }
+  return 0;
+}
+static void i2c_send(unsigned char ctrl, const unsigned char *data, int n){
+  I2C1->CTLR1 |= I2C_CTLR1_START;
+  if(!i2c_wait(0x00030001)) return;
+  I2C1->DATAR = 0x78;
+  if(!i2c_wait(0x00070082)) return;
+  I2C1->DATAR = ctrl;
+  if(!i2c_wait(0x00070084)) return;
+  for(int i=0;i<n;i++){
+    I2C1->DATAR = data[i];
+    if(!i2c_wait(0x00070084)) return;
+  }
+  I2C1->CTLR1 |= I2C_CTLR1_STOP;
+}
+static void oled_cmd(unsigned char c){ i2c_send(0x00, &c, 1); }
 static void oled_init(void){
   static const unsigned char init[] = {
     0xAE,0xD5,0x80,0xA8,0x1F,0xD3,0x00,0x40,0x8D,0x14,0x20,0x00,
@@ -24,10 +49,7 @@ static void oled_init(void){
 static void oled_flush(void){
   oled_cmd(0x21); oled_cmd(0); oled_cmd(127);
   oled_cmd(0x22); oled_cmd(0); oled_cmd(3);
-  i2c_start(); i2c_byte(0x78); i2c_byte(0x40);
-  unsigned char *fb = fb_ptr();
-  for(int i=0;i<512;i++) i2c_byte(fb[i]);
-  i2c_stop();
+  i2c_send(0x40, fb_ptr(), 512);
 }
 
 static void tone(int freq, int ms){
@@ -73,8 +95,7 @@ int main(void){
   funPinMode(PD4, GPIO_Speed_10MHz | GPIO_CNF_OUT_PP);
   for(int i=0;i<4;i++) funPinMode(key_pins[i], GPIO_CNF_IN_PUPD);
   for(int i=0;i<4;i++) funDigitalWrite(key_pins[i], FUN_HIGH); // pull-up
-  funPinMode(PC1, GPIO_Speed_10MHz | GPIO_CNF_OUT_OD);
-  funPinMode(PC2, GPIO_Speed_10MHz | GPIO_CNF_OUT_OD);
+  i2c_init();
   funPinMode(PD2, GPIO_Speed_10MHz | GPIO_CNF_OUT_PP);
   funPinMode(PD5, GPIO_Speed_10MHz | GPIO_CNF_OUT_PP);
   funDigitalWrite(PD2, FUN_LOW); // OLED power ON via 2SA1015
