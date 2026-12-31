@@ -114,6 +114,18 @@ static void sound_step(void){
   }
 }
 
+static void enter_standby(void){
+  // EXTI wake on key press: PA1(line1) PA2(line2) PD0(line0) PC3(line3), falling
+  RCC->APB2PCENR |= RCC_AFIOEN;
+  AFIO->EXTICR = (0b00<<(2*1)) | (0b00<<(2*2)) | (0b11<<(2*0)) | (0b10<<(2*3));
+  EXTI->EVENR |= EXTI_Line0 | EXTI_Line1 | EXTI_Line2 | EXTI_Line3;
+  EXTI->FTENR |= EXTI_Line0 | EXTI_Line1 | EXTI_Line2 | EXTI_Line3;
+  PWR->CTLR |= PWR_CTLR_PDDS;
+  PFIC->SCTLR |= (1<<2);
+  __WFE();
+  SystemInit();
+}
+
 int main(void){
   SystemInit();
   // UIAPduino seamless switch: reset button toggles write-wait / run mode
@@ -157,6 +169,11 @@ int main(void){
     }
     idle++;
     if(oled_on && idle > 600) oled_power_off();
+    if(!oled_on && idle > 900){
+      enter_standby();
+      idle = 0;
+      for(int i=0;i<4;i++) prev[i] = 1;
+    }
     Delay_Ms(16);
   }
 }
