@@ -15,8 +15,8 @@ const L = 84, W = 44;               // outer footprint
 const CHAMFER = 4;                  // vertical corner chamfer leg
 const WALL = 2;                     // bottom shell wall / floor thickness
 const H_BOT = 16;                   // bottom case height
-const H_MID = 6.2;                  // middle plate thickness (z16-22.2), +2.2 instead of OLED pocket (supportless) 2026-12-31
-const H_TOP = 3;                    // top cover thickness (z22.2-25.2)
+const H_MID = 4;                    // middle plate thickness (z16-20), flat top (no OLED pocket, supportless)
+const H_TOP = 5.2;                  // top cover thickness (z20-25.2), +2.2 for 5mm OLED 2026-12-31
 const KEY_PLATE_T = 1.5;            // MX plate-mount section thickness
 
 const SCREW_XY = [[-38, -17], [-38, 17], [38, -17], [38, 17]];
@@ -35,7 +35,7 @@ const BUZZER = { r: 6, h: 5, cx: 26, cy: 0, z: 12.5 };           // above board
 
 const USB_NOTCH = { w: 10, cx: 26, z0: 6 };  // side notch in +y wall, open at top
 const OLED_WINDOW = { w: 11, d: 28, cx: 25 }; // +1mm, shifted +1 x (was 2mm low) 2026-12-30 // display ~25x9 measured, oversized
-const OLED_RECESS = { w: 14, d: 40, depth: 2.8, cx: 26 }; // from top underside
+const OLED_RECESS = { w: 14, d: 40, depth: 5.0, cx: 26 }; // from top underside, 0.2 lip
 const PIN_HOLE = { w: 11, d: 6, cx: 26, cy: -18 };        // OLED pin header escape
 
 // Press posts: 3x6 tip/shaft flaring to 6x9 at mid top face.
