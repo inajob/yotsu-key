@@ -138,7 +138,7 @@ int main(void){
   FLASH->CTLR = CR_LOCK_Set;
   funGpioInitAll();
   funPinMode(PD4, GPIO_Speed_10MHz | GPIO_CNF_OUT_PP);
-  funDigitalWrite(PD4, FUN_HIGH); // USB-signal LED off
+  funDigitalWrite(PD4, FUN_LOW); // required for seamless switch
   funPinMode(PD3, GPIO_Speed_10MHz | GPIO_CNF_OUT_PP);
   funDigitalWrite(PD3, FUN_LOW);
   funPinMode(PC0, GPIO_Speed_10MHz | GPIO_CNF_OUT_PP); // onboard LED (silkscreen 2)
