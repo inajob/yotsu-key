@@ -69,16 +69,30 @@ static const short jingles[6][8] = {
   {1047,784,880,1047,1319,1568,0,0},
   {523,523,659,784,659,1047,1319,0},
   {659,784,988,784,1047,1319,1568,2093}};
+static const short *note_seq;
+static int note_idx, note_left;
+static void queue_notes(const short *seq, int n){ note_seq=seq; note_idx=0; note_left=n; }
+static short single_note;
 static void play_press(int k, unsigned int total, int combo){
   static const int base[4] = {0,2,4,5};
-  int idx = base[k] + (combo-1 > 6 ? 6 : combo-1);
-  if(idx > 10) idx = 10;
-  tone(scale[idx], 70);
   if(total % 25 == 0){
     const short *j = jingles[(total/25 - 1) % 6];
-    for(int i=0;i<8 && j[i];i++) tone(j[i], 110);
+    int n=0; while(n<8 && j[n]) n++;
+    queue_notes(j, n);
   } else if(total % 10 == 0){
-    tone(784, 90); tone(1047, 120);
+    static const short two[2] = {784,1047};
+    queue_notes(two, 2);
+  } else {
+    int idx = base[k] + (combo-1 > 6 ? 6 : combo-1);
+    if(idx > 10) idx = 10;
+    single_note = scale[idx];
+    queue_notes(&single_note, 1);
+  }
+}
+static void sound_step(void){
+  if(note_left > 0){
+    tone(note_seq[note_idx], 70);
+    note_idx++; note_left--;
   }
 }
 
@@ -119,6 +133,7 @@ int main(void){
     }
     step();
     oled_flush();
+    sound_step();
     idle++;
     Delay_Ms(16);
   }
