@@ -18,8 +18,8 @@
 | 圧電ブザー | 15(PD5) と GND | 極性なし |
 | OLED SDA / SCL | 3(PC1) / 4(PC2) | |
 | OLED GND | GND | |
-| OLED VCC | PNPコレクタ | |
-| PNPエミッタ | 3V3 | |
-| PNPベース | 2.2kΩ経由で12(PD2)、B-E間に10kΩ | 12(PD2) LowでOLED ON |
+| OLED VCC | 2SA1015コレクタ | |
+| 2SA1015エミッタ | 3V3 | |
+| 2SA1015ベース | 2.2kΩ経由で12(PD2)、B-E間に10kΩ | 12(PD2) LowでOLED ON |
 | キーLED×4（任意） | 6(PC4) / 7(PC5) / 8(PC6) / 9(PC7) | 赤・黄系単色、抵抗直列 |
 | 11(PD1) | 空ける | SWIO書き込み用 |
