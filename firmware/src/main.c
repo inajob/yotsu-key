@@ -5,9 +5,9 @@
 // OLED power 12(PD2) via 2SA1015 (Low=ON), buzzer 15(PD5)
 static const int key_pins[4] = {PA1, PA2, PD0, PC3};
 
-static void i2c_delay(void){ for(volatile int i=0;i<20;i++); }
-static void sda(int v){ funDigitalWrite(PC1, v); }
-static void scl(int v){ funDigitalWrite(PC2, v); }
+static void i2c_delay(void){ __asm volatile("nop;nop;nop;nop"); }
+static void sda(int v){ if(v) GPIOC->BSHR = 1<<1; else GPIOC->BCR = 1<<1; }
+static void scl(int v){ if(v) GPIOC->BSHR = 1<<2; else GPIOC->BCR = 1<<2; }
 static void i2c_start(void){ sda(1); scl(1); i2c_delay(); sda(0); i2c_delay(); scl(0); }
 static void i2c_stop(void){ sda(0); scl(1); i2c_delay(); sda(1); i2c_delay(); }
 static void i2c_byte(unsigned char b){
@@ -98,6 +98,6 @@ int main(void){
     step();
     oled_flush();
     idle++;
-    Delay_Ms(33);
+    Delay_Ms(16);
   }
 }
