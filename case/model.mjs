@@ -20,11 +20,11 @@ const H_TOP = 5.2;                  // top cover thickness (z20-25.2), +2.2 for 
 const KEY_PLATE_T = 1.5;            // MX plate-mount section thickness
 
 const SCREW_XY = [[-38, -17], [-38, 17], [38, -17], [38, 17]];
-const BOSS_R = 2.6, PILOT_R = 1.7; // M3 self-tap boss / pilot hole
-const CLEAR_R = 1.9;                // M3 clearance hole (mid + top)
+const BOSS_R = 2.6, PILOT_R = 1.6; // M3 self-tap boss / pilot hole, dia 3.2 (was 3.4) 2026-12-31
+const CLEAR_R = 1.8;                // M3 clearance hole (mid + top), dia 3.6 (was 3.8) 2026-12-31
 
 const KEY_X = [-26, -6.95], KEY_Y = [-9.525, 9.525]; // 19.05 pitch
-const MX_HOLE = 15;                 // widened 1mm after print test 2026-12-30                 // switch hole in top plate
+const MX_HOLE = 14.6; // was 15, tightened 2026-12-31                 // widened 1mm after print test 2026-12-30                 // switch hole in top plate
 const MID_KEY_CUT = 16;             // switch/pin clearance in mid plate
 
 // Component allowances (oversized estimates, pending caliper measurements)
