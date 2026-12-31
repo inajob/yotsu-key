@@ -61,7 +61,16 @@ static void play_press(int k, unsigned int total, int combo){
 
 int main(void){
   SystemInit();
+  // UIAPduino seamless switch: reset button toggles write-wait / run mode
+  if (FLASH->STATR & (1<<14)) NVIC_SystemReset();
+  FLASH->KEYR = FLASH_KEY1;
+  FLASH->KEYR = FLASH_KEY2;
+  FLASH->BOOT_MODEKEYR = FLASH_KEY1;
+  FLASH->BOOT_MODEKEYR = FLASH_KEY2;
+  FLASH->STATR |= (1<<14);
+  FLASH->CTLR = CR_LOCK_Set;
   funGpioInitAll();
+  funPinMode(PD4, GPIO_Speed_10MHz | GPIO_CNF_OUT_PP);
   for(int i=0;i<4;i++) funPinMode(key_pins[i], GPIO_CNF_IN_PUPD);
   for(int i=0;i<4;i++) funDigitalWrite(key_pins[i], FUN_HIGH); // pull-up
   funPinMode(PC1, GPIO_Speed_10MHz | GPIO_CNF_OUT_OD);
