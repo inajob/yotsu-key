@@ -209,3 +209,9 @@ void step(void){
   int scan=40+(tick)%72; px_set(scan,11);
   if(flash>0) for(int i=0;i<512;i++) fb[i]=~fb[i];
 }
+void draw_write_screen(void){
+  for(int i=0;i<512;i++) fb[i]=0;
+  shx=0; shy=0;
+  draw_text(16,4,"WRITE",3);
+  draw_text(28,22,"MODE",2);
+}

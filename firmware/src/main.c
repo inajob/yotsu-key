@@ -172,6 +172,19 @@ int main(void){
       oled_flush();
       sound_step();
     }
+    {
+      int all = !funDigitalRead(key_pins[0]) && !funDigitalRead(key_pins[1])
+             && !funDigitalRead(key_pins[2]) && !funDigitalRead(key_pins[3]);
+      static int hold;
+      hold = all ? hold+1 : 0;
+      if(hold > 60){
+        if(!oled_on) oled_power_on();
+        draw_write_screen();
+        oled_flush();
+        Delay_Ms(100);
+        NVIC_SystemReset(); // boot flag already set -> write-wait mode
+      }
+    }
     idle++;
     if(oled_on && idle > 600) oled_power_off();
     if(!oled_on && idle > 900){
