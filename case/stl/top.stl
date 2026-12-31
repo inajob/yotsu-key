@@ -16059,7 +16059,7 @@ solid top
  endfacet
  facet normal -1 0 0
   outer loop
-   vertex -18.5 2.025 0
+   vertex -18.5 2.025 1.5
    vertex -18.5 17.025 1.5
    vertex -18.5 17.025 0
   endloop
@@ -16067,14 +16067,7 @@ solid top
  facet normal -1 0 0
   outer loop
    vertex -18.5 2.025 1.5
-   vertex -18.5 17.025 1.5
-   vertex -18.5 2.025 0
-  endloop
- endfacet
- facet normal 0 1 0
-  outer loop
-   vertex -33.5 2.025 0
-   vertex -18.5 2.025 1.5
+   vertex -18.5 17.025 0
    vertex -18.5 2.025 0
   endloop
  endfacet
@@ -16082,20 +16075,27 @@ solid top
   outer loop
    vertex -33.5 2.025 1.5
    vertex -18.5 2.025 1.5
+   vertex -18.5 2.025 0
+  endloop
+ endfacet
+ facet normal 0 1 0
+  outer loop
+   vertex -33.5 2.025 1.5
+   vertex -18.5 2.025 0
    vertex -33.5 2.025 0
   endloop
  endfacet
- facet normal 0 -1 0
+ facet normal -0 -1 0
   outer loop
-   vertex -18.5 17.025 0
+   vertex -18.5 17.025 1.5
    vertex -33.5 17.025 1.5
    vertex -33.5 17.025 0
   endloop
  endfacet
- facet normal -0 -1 -0
+ facet normal 0 -1 -0
   outer loop
    vertex -18.5 17.025 1.5
-   vertex -33.5 17.025 1.5
+   vertex -33.5 17.025 0
    vertex -18.5 17.025 0
   endloop
  endfacet
@@ -16115,7 +16115,7 @@ solid top
  endfacet
  facet normal -1 0 0
   outer loop
-   vertex 0.55 2.025 0
+   vertex 0.55 2.025 1.5
    vertex 0.55 17.025 1.5
    vertex 0.55 17.025 0
   endloop
@@ -16123,14 +16123,7 @@ solid top
  facet normal -1 0 0
   outer loop
    vertex 0.55 2.025 1.5
-   vertex 0.55 17.025 1.5
-   vertex 0.55 2.025 0
-  endloop
- endfacet
- facet normal 0 1 0
-  outer loop
-   vertex -14.45 2.025 0
-   vertex 0.55 2.025 1.5
+   vertex 0.55 17.025 0
    vertex 0.55 2.025 0
   endloop
  endfacet
@@ -16138,20 +16131,27 @@ solid top
   outer loop
    vertex -14.45 2.025 1.5
    vertex 0.55 2.025 1.5
+   vertex 0.55 2.025 0
+  endloop
+ endfacet
+ facet normal 0 1 0
+  outer loop
+   vertex -14.45 2.025 1.5
+   vertex 0.55 2.025 0
    vertex -14.45 2.025 0
   endloop
  endfacet
- facet normal 0 -1 0
+ facet normal -0 -1 0
   outer loop
-   vertex 0.55 17.025 0
+   vertex 0.55 17.025 1.5
    vertex -14.45 17.025 1.5
    vertex -14.45 17.025 0
   endloop
  endfacet
- facet normal -0 -1 -0
+ facet normal 0 -1 -0
   outer loop
    vertex 0.55 17.025 1.5
-   vertex -14.45 17.025 1.5
+   vertex -14.45 17.025 0
    vertex 0.55 17.025 0
   endloop
  endfacet
@@ -16183,37 +16183,37 @@ solid top
    vertex -18.5 -17.025 0
   endloop
  endfacet
- facet normal 0 1 0
+ facet normal -0 1 0
   outer loop
-   vertex -33.5 -17.025 0
+   vertex -33.5 -17.025 1.5
    vertex -18.5 -17.025 1.5
    vertex -18.5 -17.025 0
   endloop
  endfacet
- facet normal -0 1 0
+ facet normal 0 1 0
   outer loop
    vertex -33.5 -17.025 1.5
-   vertex -18.5 -17.025 1.5
+   vertex -18.5 -17.025 0
    vertex -33.5 -17.025 0
   endloop
  endfacet
- facet normal 0 -1 0
-  outer loop
-   vertex -18.5 -2.025 0
-   vertex -33.5 -2.025 1.5
-   vertex -33.5 -2.025 0
-  endloop
- endfacet
- facet normal -0 -1 -0
+ facet normal -0 -1 0
   outer loop
    vertex -18.5 -2.025 1.5
    vertex -33.5 -2.025 1.5
+   vertex -33.5 -2.025 0
+  endloop
+ endfacet
+ facet normal 0 -1 -0
+  outer loop
+   vertex -18.5 -2.025 1.5
+   vertex -33.5 -2.025 0
    vertex -18.5 -2.025 0
   endloop
  endfacet
  facet normal 1 0 0
   outer loop
-   vertex -33.5 -2.025 0
+   vertex -33.5 -2.025 1.5
    vertex -33.5 -17.025 1.5
    vertex -33.5 -17.025 0
   endloop
@@ -16221,7 +16221,7 @@ solid top
  facet normal 1 0 0
   outer loop
    vertex -33.5 -2.025 1.5
-   vertex -33.5 -17.025 1.5
+   vertex -33.5 -17.025 0
    vertex -33.5 -2.025 0
   endloop
  endfacet
@@ -16236,40 +16236,40 @@ solid top
   outer loop
    vertex 0.55 -17.025 1.5
    vertex 0.55 -2.025 0
+   vertex 0.55 -17.025 0
+  endloop
+ endfacet
+ facet normal -0 1 0
+  outer loop
+   vertex -14.45 -17.025 1.5
+   vertex 0.55 -17.025 1.5
    vertex 0.55 -17.025 0
   endloop
  endfacet
  facet normal 0 1 0
   outer loop
-   vertex -14.45 -17.025 0
-   vertex 0.55 -17.025 1.5
-   vertex 0.55 -17.025 0
-  endloop
- endfacet
- facet normal -0 1 0
-  outer loop
    vertex -14.45 -17.025 1.5
-   vertex 0.55 -17.025 1.5
+   vertex 0.55 -17.025 0
    vertex -14.45 -17.025 0
   endloop
  endfacet
- facet normal 0 -1 0
-  outer loop
-   vertex 0.55 -2.025 0
-   vertex -14.45 -2.025 1.5
-   vertex -14.45 -2.025 0
-  endloop
- endfacet
- facet normal -0 -1 -0
+ facet normal -0 -1 0
   outer loop
    vertex 0.55 -2.025 1.5
    vertex -14.45 -2.025 1.5
+   vertex -14.45 -2.025 0
+  endloop
+ endfacet
+ facet normal 0 -1 -0
+  outer loop
+   vertex 0.55 -2.025 1.5
+   vertex -14.45 -2.025 0
    vertex 0.55 -2.025 0
   endloop
  endfacet
  facet normal 1 0 0
   outer loop
-   vertex -14.45 -2.025 0
+   vertex -14.45 -2.025 1.5
    vertex -14.45 -17.025 1.5
    vertex -14.45 -17.025 0
   endloop
@@ -16277,7 +16277,7 @@ solid top
  facet normal 1 0 0
   outer loop
    vertex -14.45 -2.025 1.5
-   vertex -14.45 -17.025 1.5
+   vertex -14.45 -17.025 0
    vertex -14.45 -2.025 0
   endloop
  endfacet

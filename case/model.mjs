@@ -15,8 +15,8 @@ const L = 84, W = 44;               // outer footprint
 const CHAMFER = 4;                  // vertical corner chamfer leg
 const WALL = 2;                     // bottom shell wall / floor thickness
 const H_BOT = 16;                   // bottom case height
-const H_MID = 4;                    // middle plate thickness (z16-20)
-const H_TOP = 3;                    // top cover thickness (z20-23)
+const H_MID = 6.2;                  // middle plate thickness (z16-22.2), +2.2 instead of OLED pocket (supportless) 2026-12-31
+const H_TOP = 3;                    // top cover thickness (z22.2-25.2)
 const KEY_PLATE_T = 1.5;            // MX plate-mount section thickness
 
 const SCREW_XY = [[-38, -17], [-38, 17], [38, -17], [38, 17]];
@@ -103,7 +103,6 @@ function buildMid() {
       boxAt(MID_KEY_CUT, MID_KEY_CUT, H_MID + 2, x, y, Z_MID - 1))),
     ...SCREW_XY.map(([x, y]) => cylAt(CLEAR_R, H_MID + 2, x, y, Z_MID - 1)),
     boxAt(PIN_HOLE.w, PIN_HOLE.d, H_MID + 2, PIN_HOLE.cx, PIN_HOLE.cy, Z_MID - 1),
-    boxAt(OLED_RECESS.w, OLED_RECESS.d, 2.2, OLED_RECESS.cx, 0, Z_MID + H_MID - 2.2), // OLED pocket for 5mm module
     cylAt(BUZZER.r + 0.5, 2, BUZZER.cx, BUZZER.cy, Z_MID - 0.5), // buzzer pocket in mid underside
   ];
   return cutAll(s, cuts);
