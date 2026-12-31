@@ -140,7 +140,7 @@ int main(void){
   funPinMode(PD4, GPIO_Speed_10MHz | GPIO_CNF_OUT_PP);
   funDigitalWrite(PD4, FUN_LOW);
   funPinMode(PC0, GPIO_Speed_10MHz | GPIO_CNF_OUT_PP); // onboard LED (silkscreen 2)
-  funDigitalWrite(PC0, FUN_LOW);
+  funDigitalWrite(PC0, FUN_HIGH); // LED may be active-low
   for(int i=0;i<4;i++) funPinMode(key_pins[i], GPIO_CNF_IN_PUPD);
   for(int i=0;i<4;i++) funDigitalWrite(key_pins[i], FUN_HIGH); // pull-up
   i2c_init();
