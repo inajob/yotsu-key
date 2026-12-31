@@ -14,12 +14,12 @@
 | 電池+（単4×2直列） | UIAPduino 3V3ピン | ホルダー2個は逆向き、直列接続は片端で短く |
 | 電池- | GND | |
 | 3V3-GND間 | 10〜100µF | 落下時の瞬断対策を兼ねる |
-| K1 / K2 / K3 / K4 | PA1 / PA2 / PD0 / PC3 と GND | 内部プルアップ、EXTIライン0〜3 |
-| 圧電ブザー | PD5 と GND | 極性なし |
-| OLED SDA / SCL | PC1 / PC2 | |
+| K1 / K2 / K3 / K4 | 0 / 1 / 10 / 5 と GND | 内部プルアップ、EXTIライン0〜3 |
+| 圧電ブザー | 15 と GND | 極性なし |
+| OLED SDA / SCL | 3 / 4 | |
 | OLED GND | GND | |
 | OLED VCC | PNPコレクタ | |
 | PNPエミッタ | 3V3 | |
-| PNPベース | 2.2kΩ経由でPD2、B-E間に10kΩ | PD2 LowでOLED ON |
-| キーLED×4（任意） | PC4 / PC5 / PC6 / PC7 | 赤・黄系単色、抵抗直列 |
-| PD1 | 空ける | SWIO書き込み用 |
+| PNPベース | 2.2kΩ経由で12、B-E間に10kΩ | 12 LowでOLED ON |
+| キーLED×4（任意） | 6 / 7 / 8 / 9 | 赤・黄系単色、抵抗直列 |
+| 11 | 空ける | SWIO書き込み用 |
