@@ -53,6 +53,24 @@ static void oled_flush(void){
   i2c_send(0x40, fb_ptr(), 512);
 }
 
+static int oled_on = 1;
+static void oled_power_off(void){
+  oled_cmd(0xAE);
+  funDigitalWrite(PD2, FUN_HIGH);      // 2SA1015 OFF
+  I2C1->CTLR1 &= ~I2C_CTLR1_PE;
+  GPIOC->CFGLR &= ~(0xf<<(4*1)); GPIOC->CFGLR |= (GPIO_Speed_10MHz | GPIO_CNF_OUT_PP)<<(4*1);
+  GPIOC->CFGLR &= ~(0xf<<(4*2)); GPIOC->CFGLR |= (GPIO_Speed_10MHz | GPIO_CNF_OUT_PP)<<(4*2);
+  GPIOC->BCR = (1<<1)|(1<<2);          // SDA/SCL low: no backfeed via pull-ups
+  oled_on = 0;
+}
+static void oled_power_on(void){
+  funDigitalWrite(PD2, FUN_LOW);
+  Delay_Ms(50);
+  i2c_init();
+  oled_init();
+  oled_on = 1;
+}
+
 static void tone(int freq, int ms){
   int half = 500000 / freq;
   int cycles = (freq * ms) / 1000;
@@ -123,6 +141,7 @@ int main(void){
     for(int k=0;k<4;k++){
       int v = funDigitalRead(key_pins[k]);
       if(prev[k] && !v){
+        if(!oled_on) oled_power_on();
         press(k);
         combo = (idle < 14) ? combo + 1 : 1;
         idle = 0;
@@ -131,10 +150,13 @@ int main(void){
       }
       prev[k] = v;
     }
-    step();
-    oled_flush();
-    sound_step();
+    if(oled_on){
+      step();
+      oled_flush();
+      sound_step();
+    }
     idle++;
+    if(oled_on && idle > 600) oled_power_off();
     Delay_Ms(16);
   }
 }
