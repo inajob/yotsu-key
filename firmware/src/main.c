@@ -15,7 +15,7 @@ static void i2c_init(void){
   GPIOC->CFGLR |= (GPIO_Speed_10MHz | GPIO_CNF_OUT_OD_AF)<<(4*2);
   RCC->APB1PRSTR |= RCC_I2C1EN;
   RCC->APB1PRSTR &= ~RCC_I2C1EN;
-  I2C1->CTLR2 = (I2C1->CTLR2 & ~I2C_CTLR2_FREQ) | (24 & I2C_CTLR2_FREQ);
+  I2C1->CTLR2 = (I2C1->CTLR2 & ~I2C_CTLR2_FREQ) | (12 & I2C_CTLR2_FREQ);
   I2C1->CKCFGR = I2C_CKCFGR_FS | I2C_CKCFGR_DUTY | 2;
   I2C1->CTLR1 |= I2C_CTLR1_PE | I2C_CTLR1_ACK;
 }
@@ -27,16 +27,17 @@ static int i2c_wait(unsigned int mask){
   return 0;
 }
 static void i2c_send(unsigned char ctrl, const unsigned char *data, int n){
+  for(int t=0;t<100000 && (I2C1->STAR2 & I2C_STAR2_BUSY);t++);
   I2C1->CTLR1 |= I2C_CTLR1_START;
   if(!i2c_wait(0x00030001)) return;
   I2C1->DATAR = 0x78;
   if(!i2c_wait(0x00070082)) return;
   I2C1->DATAR = ctrl;
-  if(!i2c_wait(0x00070084)) return;
   for(int i=0;i<n;i++){
+    for(int t=0;t<100000 && !(I2C1->STAR1 & I2C_STAR1_TXE);t++);
     I2C1->DATAR = data[i];
-    if(!i2c_wait(0x00070084)) return;
   }
+  if(!i2c_wait(0x00070084)) return;
   I2C1->CTLR1 |= I2C_CTLR1_STOP;
 }
 static void oled_cmd(unsigned char c){ i2c_send(0x00, &c, 1); }
