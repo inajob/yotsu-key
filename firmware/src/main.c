@@ -138,7 +138,7 @@ int main(void){
   FLASH->CTLR = CR_LOCK_Set;
   funGpioInitAll();
   funPinMode(PD4, GPIO_Speed_10MHz | GPIO_CNF_OUT_PP);
-  funDigitalWrite(PD4, FUN_LOW);
+  funDigitalWrite(PD4, FUN_HIGH); // USB-signal LED off
   funPinMode(PD3, GPIO_Speed_10MHz | GPIO_CNF_OUT_PP);
   funDigitalWrite(PD3, FUN_LOW);
   funPinMode(PC0, GPIO_Speed_10MHz | GPIO_CNF_OUT_PP); // onboard LED (silkscreen 2)
@@ -176,6 +176,8 @@ int main(void){
     if(oled_on && idle > 600) oled_power_off();
     if(!oled_on && idle > 900){
       enter_standby();
+      funPinMode(PC0, GPIO_Speed_10MHz | GPIO_CNF_OUT_PP);
+      funDigitalWrite(PC0, FUN_LOW);
       idle = 0;
       for(int i=0;i<4;i++) prev[i] = 1;
     }
