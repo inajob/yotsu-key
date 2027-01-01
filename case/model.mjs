@@ -38,11 +38,8 @@ const OLED_WINDOW = { w: 11, d: 28, cx: 25 }; // +1mm, shifted +1 x (was 2mm low
 const OLED_RECESS = { w: 14, d: 40, depth: 5.0, cx: 26 }; // from top underside, 0.2 lip
 const PIN_HOLE = { w: 11, d: 6, cx: 26, cy: -18 };        // OLED pin header escape
 
-// Press posts: 3x6 tip/shaft flaring to 6x9 at mid top face.
-// Tip z replicates the Sculta loft (board top is z6, so 0.8 press overlap
-// against the placeholder — revisit once board seating height is measured).
-const POST_XY = [[19, -10], [33, -10], [19, 13.5], [33, 13.5]];
-const POST_TIP_Z = 11.2, POST_FLARE_Z = 17; // flare runs POST_FLARE_Z..mid top
+// Press posts removed 2027-01-01: they obstructed hand wiring
+// (bent off during assembly).
 
 const Z_MID = H_BOT, Z_TOP = H_BOT + H_MID; // 16, 20
 
@@ -86,18 +83,8 @@ function buildBottom() {
 }
 
 // ---------- mid ----------
-function pressPost(cx, cy) {
-  const wire = (w, d, z) =>
-    drawRectangle(w, d).translate(cx, cy).sketchOnPlane("XY", z).wire;
-  return loft([
-    wire(3, 6, POST_TIP_Z),
-    wire(3, 6, POST_FLARE_Z),
-    wire(6, 9, Z_MID + H_MID),
-  ], { ruled: true });
-}
 function buildMid() {
   let s = plate(L, W, CHAMFER, Z_MID, H_MID);
-  s = fuseAll(s, POST_XY.map(([x, y]) => pressPost(x, y)));
   const cuts = [
     ...KEY_X.flatMap(x => KEY_Y.map(y =>
       boxAt(MID_KEY_CUT, MID_KEY_CUT, H_MID + 2, x, y, Z_MID - 1))),
