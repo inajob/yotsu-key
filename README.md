@@ -2,6 +2,8 @@
 
 MX互換スイッチ4個（2×2）を親指で押すフィジェット。押した回数を数えて残す。
 
+動画: https://youtube.com/shorts/KtZX3qki764
+
 - UIAPduino Pro Micro CH32V003 で常時カウント（スタンバイ約10µA）
 - 単4電池2本直結（3V3ピン、JP1=3.3V）。USB接続時は電池を外すこと（LDO逆流防止）
 - 128×32 OLED、圧電ブザー
